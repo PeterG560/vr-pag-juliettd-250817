@@ -1,0 +1,47 @@
+:root {
+  --company-grey:#D9D9D9;
+  --border:#000;
+  --cell-size:56px;
+  --font: Calibri, Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;padding:16px;font-family:var(--font);}
+.wrapper{max-width:1200px;margin:0 auto;}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(17, 1fr);
+  grid-template-rows: repeat(12, var(--cell-size));
+  position:relative;
+  border:1px solid var(--border);
+}
+.cell{
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+}
+.header{font-weight:bold;font-size:12px;color:#000;}
+.company-grey{background:var(--company-grey);}
+.row12{border:none !important;}
+
+/* Menu buttons as absolute overlays with fixed widths */
+.menu-button{
+  position:absolute;
+  top:calc(11 * var(--cell-size));
+  height:var(--cell-size);
+  background:var(--company-grey);
+  border:3px double var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  font-size:11px;
+  color:#000;
+}
+/* Each column = ~5.88% (100/17). Set exact multiples */
+.menu-help{ left:5.88%; width:23.52%; }  /* B-E = 4 cols */
+.menu-2   { left:29.4%; width:17.64%; } /* F-H = 3 cols */
+.menu-3   { left:47.04%; width:17.64%; }/* I-K = 3 cols */
+.menu-4   { left:64.68%; width:17.64%; }/* L-N = 3 cols */
+.menu-5   { left:82.32%; width:17.64%; }/* O-Q = 3 cols */
